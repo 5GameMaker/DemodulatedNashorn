@@ -91,7 +91,7 @@ Discussion of Nashorn development happens on the
 [nashorn-dev](https://mail.openjdk.java.net/mailman/listinfo/nashorn-dev)
 mailing list.
 
-## This whole project is a 2 line change, why is this not a PR
+## This whole project is a [2 line change](https://github.com/5GameMaker/DemodulatedNashorn/commit/a413c7a9c5599c31a16282579df6149bbbbabb67#diff-ae2082f00c778b6fe1a8d622f473bb74d7a4e5f659511171cdb7541f375d2e4a), why is this not a PR
 
 The contribution requirements for OpenJDK require me to register with Oracle which I don't want to do. If you
 are a known contributor, please consider reviewing and submitting this change on my behalf.
