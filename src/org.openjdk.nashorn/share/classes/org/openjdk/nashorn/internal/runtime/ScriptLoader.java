@@ -77,9 +77,9 @@ final class ScriptLoader extends NashornLoader {
         final ModuleDescriptor.Builder builder =
             ModuleDescriptor.newModule("org.openjdk.nashorn.scripts", Set.of(Modifier.SYNTHETIC))
                     .requires("java.logging")
-                    .requires(NASHORN_MODULE.getName())
                     .requires(structMod.getName())
                     .packages(Set.of(SCRIPTS_PKG));
+        if (NASHORN_MODULE.getName() != null) builder.requires(NASHORN_MODULE.getName());
 
         if (Context.javaSqlFound) {
             builder.requires("java.sql");

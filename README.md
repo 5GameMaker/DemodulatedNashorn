@@ -1,4 +1,4 @@
-Nashorn Engine
+(Demodulated) Nashorn Engine
 ==============
 
 Nashorn engine is an open source implementation of the
@@ -15,6 +15,11 @@ a standalone version of Nashorn suitable for use with Java 11 and later.
 Nashorn is free software, licensed under
 [GPL v2 with the Classpath exception](https://github.com/openjdk/nashorn/blob/master/LICENSE),
 just like the JDK.
+
+**Demodulated** Nashorn Engine makes use of modules optional for people who don't use
+Java's dumbest feature ever made (modules).
+
+Importantly, modules support is not completely removed. It's just made optional.
 
 Documentation
 =============
@@ -33,9 +38,21 @@ Nashorn-related documents last published by Oracle with Java 14:
 
 Getting Started
 ===============
-Latest version of Nashorn is 15.7, available from [Maven Central](https://search.maven.org/artifact/org.openjdk.nashorn/nashorn-core/15.7/jar). You can check the [change log](CHANGELOG.md) to see what's new.
+Latest version of Nashorn is 15.7+d1, available from [Github Releases](https://github.com/5GameMaker/DemodulatedNashorn/releases/15.7). You can check the [change log](CHANGELOG.md) to see what's new. Relevant official release is available on [Maven Central](https://search.maven.org/artifact/org.openjdk.nashorn/nashorn-core/15.7/jar)
 
-Nashorn is a JPMS module, so make sure it and its transitive dependencies (Nashorn depends on several ASM JARs) are on your application's module path, or appropriately added to a module layer, or otherwise configured as modules.
+If you're using modules (why) you may want to include Nashorn and its dependencies in whatever way you're supposed to.
+
+You also must add the following libraries as otherwise Nashorn will not work:
+```groovy
+def asmVersion = "7.3.1"
+
+dependencies {
+    implementation "org.ow2.asm:asm:$asmVersion"
+    implementation "org.ow2.asm:asm-commons:$asmVersion"
+    implementation "org.ow2.asm:asm-tree:$asmVersion"
+    implementation "org.ow2.asm:asm-util:$asmVersion"
+}
+```
 
 While standalone Nashorn is primarily meant to be used with Java 15 and later versions, it can also be used with Java versions 11 to 14 that have a built-in version of Nashorn too. See [this page](https://github.com/szegedi/nashorn/wiki/Using-Nashorn-with-different-Java-versions) for details on use when both versions are present.
 
@@ -51,16 +68,11 @@ will download the dependencies and build the JAR file. Other notable targets are
 Contributing
 ============
 
-Nashorn is a project under the charter of the OpenJDK. The
-[OpenJDK Bylaws](https://openjdk.java.net/bylaws) govern our work. The
-Nashorn project membership can be found on the
-[OpenJDK Census](https://openjdk.java.net/census#nashorn). We welcome
-patches and involvement from individual contributors or companies. If
-this is your first time contributing to an OpenJDK project, you will
-need to review the rules on
-[becoming a Contributor](https://openjdk.java.net/bylaws#contributor),
-and sign the [Oracle Contributor Agreement](https://www.oracle.com/technetwork/community/oca-486395.html)
-(OCA).
+If you want to contribute to Nashorn please do so on the [OpenJDK Nashorn](https://github.com/openjdk/nashorn)'s
+repository. I have no expertise to verify your contribution.
+
+You may send your PR to this repository if you truly believe it belongs here, though keep in mind that if it's not
+removing module support or uses AI it won't be accepted.
 
 ## Issue tracking
 
@@ -78,3 +90,8 @@ at [bugreport.java.com](https://bugreport.java.com/). Use component
 Discussion of Nashorn development happens on the
 [nashorn-dev](https://mail.openjdk.java.net/mailman/listinfo/nashorn-dev)
 mailing list.
+
+## This whole project is a 2 line change, why is this not a PR
+
+The contribution requirements for OpenJDK require me to register with Oracle which I don't want to do. If you
+are a known contributor, please consider reviewing and submitting this change on my behalf.
